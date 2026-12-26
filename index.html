@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#080d1b">
+
+<title>Kian AI</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#080d1b;color:#edf7ff;font-family:Tahoma,Arial,sans-serif;padding:20px}
+
+header{text-align:center;padding:25px}
+
+h1{color:#62e7f5;font-size:32px}
+
+.orb{width:125px;height:125px;border-radius:50%;margin:25px auto;background:radial-gradient(circle,#b5fbff,#168ac0,#10203e);box-shadow:0 0 50px #29d9ff;animation:pulse 3s infinite}
+
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 75px #29d9ff}}
+
+.card{background:#111d32;border:1px solid #263d5a;border-radius:18px;padding:17px;margin:15px 0}
+
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #35516c;background:#081323;color:white;font-size:15px;margin-top:10px}
+
+button{background:#62e7f5;color:#071321;border:0;border-radius:12px;padding:13px;font-weight:bold;margin-top:10px}
+
+#chat{height:220px;overflow:auto;line-height:2;font-size:14px}
+
+.message{background:#19334c;border-radius:12px;padding:10px;margin:8px 0}
+
+small{color:#91a5bd}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>KIAN AI</h1>
+
+<div class="orb"></div>
+
+<h2>سلام کیان 👋</h2>
+
+<small>دستیار شخصی هوشمند تو</small>
+
+<p id="clock"></p>
+
+</header>
+
+<div class="card">
+
+<h3>💬 گفت‌وگو با Kian AI</h3>
+
+<div id="chat">
+
+<div class="message">سلام کیان! من دستیار شخصی تو هستم.</div>
+
+</div>
+
+<input id="msg" placeholder="پیامت رو بنویس...">
+
+<button onclick="send()">ارسال پیام</button>
+
+</div>
+
+<div class="card">
+
+<h3>📝 یادداشت‌های من</h3>
+
+<input id="note" placeholder="یادداشت جدید...">
+
+<button onclick="saveNote()">ذخیره یادداشت</button>
+
+<div id="notes"></div>
+
+</div>
+
+<div class="card">
+
+<h3>⚙️ درباره برنامه</h3>
+
+<p>Kian AI نسخه 1.0</p>
+
+<small>ساخته شده برای کیان</small>
+
+</div>
+
+<script>
+
+function updateClock(){
+
+document.getElementById("clock").textContent=
+
+new Date().toLocaleString("fa-IR");
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+function send(){
+
+let input=document.getElementById("msg");
+
+let value=input.value.trim();
+
+if(!value)return;
+
+let chat=document.getElementById("chat");
+
+chat.innerHTML+='<div class="message">شما: '+escapeHTML(value)+'</div>';
+
+chat.innerHTML+='<div class="message">پیامت دریافت شد! اتصال هوش مصنوعی در مرحله بعد اضافه می‌شود. 🤖</div>';
+
+input.value="";
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+function escapeHTML(s){
+
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+}
+
+function saveNote(){
+
+let input=document.getElementById("note");
+
+let value=input.value.trim();
+
+if(!value)return;
+
+let notes=JSON.parse(localStorage.getItem("kianNotes")||"[]");
+
+notes.push(value);
+
+localStorage.setItem("kianNotes",JSON.stringify(notes));
+
+input.value="";
+
+showNotes();
+
+}
+
+function showNotes(){
+
+let notes=JSON.parse(localStorage.getItem("kianNotes")||"[]");
+
+document.getElementById("notes").innerHTML=
+
+notes.map(n=>'<div class="message">'+escapeHTML(n)+'</div>').join("");
+
+}
+
+showNotes();
+
+</script>
+
+</body>
+
+</html>
