@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="fa" dir="rtl">
@@ -8,7 +10,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="theme-color" content="#080d1b">
+<meta name="theme-color" content="#080d18">
 
 <title>Kian AI</title>
 
@@ -16,27 +18,155 @@
 
 *{box-sizing:border-box}
 
-body{margin:0;background:#080d1b;color:#edf7ff;font-family:Tahoma,Arial,sans-serif;padding:20px}
+body{
 
-header{text-align:center;padding:25px}
+ margin:0;color:#f5f8ff;
 
-h1{color:#62e7f5;font-size:32px}
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
 
-.orb{width:125px;height:125px;border-radius:50%;margin:25px auto;background:radial-gradient(circle,#b5fbff,#168ac0,#10203e);box-shadow:0 0 50px #29d9ff;animation:pulse 3s infinite}
+ background:
 
-@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 75px #29d9ff}}
+ radial-gradient(ellipse at 15% 15%,#12456a55,transparent 45%),
 
-.card{background:#111d32;border:1px solid #263d5a;border-radius:18px;padding:17px;margin:15px 0}
+ radial-gradient(ellipse at 85% 70%,#164b7850,transparent 45%),
 
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #35516c;background:#081323;color:white;font-size:15px;margin-top:10px}
+ #080d18;
 
-button{background:#62e7f5;color:#071321;border:0;border-radius:12px;padding:13px;font-weight:bold;margin-top:10px}
+}
 
-#chat{height:220px;overflow:auto;line-height:2;font-size:14px}
+.app{height:100dvh;max-width:850px;margin:auto;display:flex;flex-direction:column}
 
-.message{background:#19334c;border-radius:12px;padding:10px;margin:8px 0}
+header{
 
-small{color:#91a5bd}
+ display:flex;align-items:center;justify-content:space-between;
+
+ padding:17px 19px;
+
+ border-bottom:1px solid #ffffff12;
+
+ background:#101a2b66;backdrop-filter:blur(25px);
+
+}
+
+.logo{font-size:21px;font-weight:800;letter-spacing:.3px}
+
+.logo span{color:#65caff}
+
+button{cursor:pointer;color:inherit;font-family:inherit}
+
+.glass{
+
+ background:linear-gradient(135deg,#ffffff17,#ffffff06);
+
+ border:1px solid #ffffff25;
+
+ box-shadow:inset 0 1px #ffffff18,0 8px 30px #0003;
+
+ backdrop-filter:blur(24px);
+
+ -webkit-backdrop-filter:blur(24px);
+
+}
+
+.icon{
+
+ width:43px;height:43px;border-radius:15px;
+
+ background:#ffffff0b;border:1px solid #ffffff22;
+
+ font-size:22px;
+
+}
+
+main{flex:1;overflow:auto;padding:20px}
+
+.welcome{text-align:center;margin:13vh auto 0}
+
+.orb{
+
+ width:78px;height:78px;margin:0 auto 25px;border-radius:27px;
+
+ background:linear-gradient(140deg,#a8eaff,#258dd5 50%,#143a73);
+
+ box-shadow:0 0 50px #219de877,inset 0 2px 8px #ffffffaa;
+
+ display:grid;place-items:center;font-size:32px;
+
+}
+
+h1{font-size:27px;margin:0 0 12px}
+
+.sub{color:#9eafc6;font-size:14px}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:35px auto;max-width:520px}
+
+.card{
+
+ text-align:right;padding:16px;border-radius:20px;
+
+ color:#eaf5ff;font-size:14px;line-height:2;
+
+}
+
+.card small{display:block;color:#9eb3ca}
+
+#messages{display:flex;flex-direction:column;gap:20px}
+
+.msg{max-width:90%;line-height:2;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.user{
+
+ align-self:flex-start;padding:12px 17px;border-radius:20px 20px 5px 20px;
+
+ background:linear-gradient(135deg,#175b8d99,#17416d88);
+
+ border:1px solid #69caff44;
+
+}
+
+.ai{align-self:flex-end;padding:5px 3px}
+
+.ai strong{display:block;color:#73caff;font-size:13px;margin-bottom:5px}
+
+.composer-wrap{padding:12px 14px calc(13px + env(safe-area-inset-bottom))}
+
+.composer{
+
+ max-width:700px;margin:auto;display:flex;align-items:center;gap:9px;
+
+ border-radius:25px;padding:9px 11px;
+
+}
+
+textarea{
+
+ flex:1;resize:none;max-height:120px;min-height:38px;
+
+ background:transparent;border:0;outline:0;color:white;
+
+ font:15px/1.7 inherit;font-family:inherit;padding:8px;
+
+}
+
+textarea::placeholder{color:#9baec3}
+
+.send{
+
+ width:43px;height:43px;border:0;border-radius:16px;
+
+ background:linear-gradient(135deg,#8de0ff,#168bd5);
+
+ color:#061526;font-size:23px;font-weight:bold;
+
+ box-shadow:0 0 22px #36b9ef55;
+
+}
+
+.mic{width:42px;height:42px;border-radius:15px;background:#ffffff0b;border:1px solid #ffffff20;font-size:18px}
+
+.footer{text-align:center;font-size:10px;color:#788ba4;padding-top:10px}
+
+@media(min-width:650px){.welcome{margin-top:12vh}}
 
 </style>
 
@@ -44,129 +174,165 @@ small{color:#91a5bd}
 
 <body>
 
+<div class="app">
+
 <header>
 
-<h1>KIAN AI</h1>
+<button class="icon" onclick="newChat()">＋</button>
 
-<div class="orb"></div>
+<div class="logo">Kian <span>AI</span></div>
 
-<h2>سلام کیان 👋</h2>
-
-<small>دستیار شخصی هوشمند تو</small>
-
-<p id="clock"></p>
+<button class="icon" onclick="alert('Kian AI | نسخه Liquid Glass')">⋯</button>
 
 </header>
 
-<div class="card">
+<main id="main">
 
-<h3>💬 گفت‌وگو با Kian AI</h3>
+<section class="welcome" id="welcome">
 
-<div id="chat">
+<div class="orb">✦</div>
 
-<div class="message">سلام کیان! من دستیار شخصی تو هستم.</div>
+<h1>چطور می‌تونم کمکت کنم؟</h1>
 
-</div>
+<div class="sub">یک گفت‌وگوی جدید با Kian AI شروع کن</div>
 
-<input id="msg" placeholder="پیامت رو بنویس...">
+<div class="cards">
 
-<button onclick="send()">ارسال پیام</button>
+<button class="card glass" onclick="suggest('در درس ریاضی کمکم کن')">✧ کمک درسی<small>یادگیری هوشمند</small></button>
 
-</div>
+<button class="card glass" onclick="suggest('یک ایده برنامه نویسی بده')">⌘ برنامه‌نویسی<small>ساخت پروژه</small></button>
 
-<div class="card">
+<button class="card glass" onclick="suggest('برای امروز برنامه‌ریزی کن')">◷ برنامه‌ریزی<small>مدیریت زمان</small></button>
 
-<h3>📝 یادداشت‌های من</h3>
-
-<input id="note" placeholder="یادداشت جدید...">
-
-<button onclick="saveNote()">ذخیره یادداشت</button>
-
-<div id="notes"></div>
+<button class="card glass" onclick="suggest('یک ایده خلاقانه بده')">✦ ایده‌های جدید<small>خلاقیت و سرگرمی</small></button>
 
 </div>
 
-<div class="card">
+</section>
 
-<h3>⚙️ درباره برنامه</h3>
+<div id="messages"></div>
 
-<p>Kian AI نسخه 1.0</p>
+</main>
 
-<small>ساخته شده برای کیان</small>
+<div class="composer-wrap">
+
+<div class="composer glass">
+
+<button class="mic" onclick="voice()">🎙</button>
+
+<textarea id="input" rows="1" placeholder="پیامت رو بنویس..." oninput="resizeBox(this)" onkeydown="handleKey(event)"></textarea>
+
+<button class="send" onclick="send()">↑</button>
+
+</div>
+
+<div class="footer">Kian AI · هوش مصنوعی در کنار تو</div>
+
+</div>
 
 </div>
 
 <script>
 
-function updateClock(){
+const input=document.getElementById('input');
 
-document.getElementById("clock").textContent=
+const messages=document.getElementById('messages');
 
-new Date().toLocaleString("fa-IR");
+const welcome=document.getElementById('welcome');
+
+const main=document.getElementById('main');
+
+function resizeBox(el){
+
+ el.style.height='auto';
+
+ el.style.height=Math.min(el.scrollHeight,120)+'px';
 
 }
 
-setInterval(updateClock,1000);
+function handleKey(e){
 
-updateClock();
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}
+
+}
+
+function addMessage(text,type){
+
+ const el=document.createElement('div');
+
+ el.className='msg '+type;
+
+ if(type==='ai'){
+
+  const name=document.createElement('strong');
+
+  name.textContent='✦ Kian AI';
+
+  el.appendChild(name);
+
+ }
+
+ const content=document.createElement('div');
+
+ content.textContent=text;
+
+ el.appendChild(content);
+
+ messages.appendChild(el);
+
+ main.scrollTop=main.scrollHeight;
+
+}
 
 function send(){
 
-let input=document.getElementById("msg");
+ const text=input.value.trim();
 
-let value=input.value.trim();
+ if(!text)return;
 
-if(!value)return;
+ welcome.style.display='none';
 
-let chat=document.getElementById("chat");
+ addMessage(text,'user');
 
-chat.innerHTML+='<div class="message">شما: '+escapeHTML(value)+'</div>';
+ input.value='';
 
-chat.innerHTML+='<div class="message">پیامت دریافت شد! اتصال هوش مصنوعی در مرحله بعد اضافه می‌شود. 🤖</div>';
+ resizeBox(input);
 
-input.value="";
+ setTimeout(()=>{
 
-chat.scrollTop=chat.scrollHeight;
+ addMessage('پیامت دریافت شد! برای پاسخ واقعی و هوشمند، در مرحله بعد باید Kian AI را به یک مدل هوش مصنوعی متصل کنیم. ✦','ai');
 
-}
-
-function escapeHTML(s){
-
-return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ },400);
 
 }
 
-function saveNote(){
+function suggest(text){input.value=text;send();}
 
-let input=document.getElementById("note");
+function newChat(){
 
-let value=input.value.trim();
+ messages.innerHTML='';
 
-if(!value)return;
+ welcome.style.display='block';
 
-let notes=JSON.parse(localStorage.getItem("kianNotes")||"[]");
-
-notes.push(value);
-
-localStorage.setItem("kianNotes",JSON.stringify(notes));
-
-input.value="";
-
-showNotes();
+ input.value='';
 
 }
 
-function showNotes(){
+function voice(){
 
-let notes=JSON.parse(localStorage.getItem("kianNotes")||"[]");
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
-document.getElementById("notes").innerHTML=
+ if(!SR){alert('ورودی صوتی در این مرورگر پشتیبانی نمی‌شود.');return;}
 
-notes.map(n=>'<div class="message">'+escapeHTML(n)+'</div>').join("");
+ const r=new SR();
+
+ r.lang='fa-IR';
+
+ r.onresult=e=>{input.value=e.results[0][0].transcript;resizeBox(input);};
+
+ r.start();
 
 }
-
-showNotes();
 
 </script>
 
